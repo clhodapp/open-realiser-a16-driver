@@ -24,8 +24,8 @@
           "x86_64-linux"
           "aarch64-linux"
         ];
-        projects = {
-          inherit caisson cargo-purifier;
+        projects = dependencies: {
+          inherit (dependencies) caisson cargo-purifier;
         };
 
         inherit (caisson.lib.caisson.conventions ./.) configs libOverlays pkgOverlays pkgSets;
