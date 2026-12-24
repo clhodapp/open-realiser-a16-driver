@@ -28,9 +28,7 @@
           inherit caisson cargo-purifier;
         };
 
-        inherit (caisson.lib.caisson.defaultDirs ./.) configs libOverlays pkgOverlays;
-
-        pkgSets = lib: lib.caisson.nixpkgs.mkConfigurations { };
+        inherit (caisson.lib.caisson.conventions ./.) configs libOverlays pkgOverlays pkgSets;
       };
     in
     lib.caisson.flake-parts.mkTopConfiguration { };
